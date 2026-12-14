@@ -11,6 +11,15 @@ Format loosely follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ## [Unreleased]
 
+### Added
+
+- **A Claude directory copy of the plugin, `directory/payit2/`** (`./build-directory.sh`). The
+  directory refused listing version `cf30387` because it tracked the marketplace repository and
+  because it takes `.py` and `.sh` files only from Verified organizations. The copy is `plugin/`
+  without its hook scripts and hooks module, so it holds only Markdown, JSON and images. Submit
+  that folder from this repository. A unit test fails when the copy is stale. Brian's call,
+  2026-12-14.
+
 ### Changed
 
 - **An example page now carries its own made-up options that fit the idea** (`get-started`). It

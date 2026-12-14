@@ -25,6 +25,7 @@ import sys
 EXCLUDE_DIRS = {
     ".git", ".github", "node_modules", ".next", "generated", "dist",
     "archive", "data", "blog",
+    "directory",  # build output of build-directory.sh, a copy of plugin/ (indexed there)
 }
 INDEX_FILE = "DOCS.md"
 VALID_TYPES = [

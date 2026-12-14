@@ -119,6 +119,14 @@ plugin/
     └── campaign-assistant.md         # Opus: deep strategy and campaign analysis
 ```
 
+### The Claude directory copy
+
+The Claude plugin directory accepts scripts and code modules only from Verified organizations, and PayIt2's is not one yet. A submitted folder may hold only Markdown, text, JSON, YAML and PNG, JPEG, GIF, WebP or ICO images, so `plugin/` (with its `.sh` hook scripts and `.tsx` hooks module) cannot be submitted as it is.
+
+`./build-directory.sh` writes `directory/payit2/`: `plugin/` without `hooks/` and `scripts/`, with the README's "What it sends" bullets rewritten to say nothing runs on your computer. That is the folder the directory listing submits (repository `PayIt2/payit2-ai-plugin`, folder `directory/payit2`). The copy gives up the session greeting, the pasted-link hint, the ask-first hook before a settings change (the server still previews a change and saves it only with `confirm: true`) and the page preview card. Installs from PayIt2's own marketplace keep all four.
+
+The copy is committed, because the directory reads the repository. `tests/plugin/directory.unit.test.ts` fails when it is stale or holds a refused file type, so rebuild it and commit it with any change in `plugin/`. Once PayIt2's organization is Verified, submit `plugin` instead and retire the copy.
+
 ### Skills for the MCP skills extension
 
 `./build-mcp-skills.sh` turns the plugin's skills into server-ready copies for the MCP skills extension (SEP-2640). It writes one generated TypeScript module, `dist/mcp-skills/payit2-skills.ts` (`dist/` is git-ignored), with every file as a list of JSON-quoted lines and a `PIN` that records this repo, the commit from `git rev-parse HEAD`, the plugin version and a `sha256:` digest and byte size for each file. The script refuses to run on a dirty tree unless you pass `--allow-dirty` (the tests do).

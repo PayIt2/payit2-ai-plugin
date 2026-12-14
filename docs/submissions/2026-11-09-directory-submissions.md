@@ -90,14 +90,20 @@ Submit two listings from PayIt2's Team organization and pair them.
 ### 2. Plugin bundle
 
 - **Repository:** `PayIt2/payit2-ai-plugin` (public)
-- **Plugin folder:** `plugin`
+- **Plugin folder:** `directory/payit2` (not `plugin`, and not the `payit2-plugins-marketplace`
+  repository). Version `cf30387` of the listing was refused on 2026-12-03 because it tracked the
+  marketplace repository: an external `source`, no marketplace description, a marketplace rather
+  than a plugin folder, and `.py`/`.sh` files, which the directory takes only from Verified
+  organizations. `plugin/` would hit the last finding too (`.sh` hook scripts, `.tsx` hooks
+  module), so the listing submits the generated copy without them (README, "The Claude directory
+  copy").
 - **Follow:** release tags (`vX.Y.Z`), so a new release reaches installs after the directory's scan
 - **Pairs with:** the connector above (the plugin's `.mcp.json` points at the same URL)
-- **Checks it already passes:** `claude plugin validate plugin --strict`; README of 40+ words,
+- **Checks it already passes:** `claude plugin validate directory/payit2 --strict`; README of 40+ words,
   `LICENSE` and `license` field, icon, privacy link, no `.DS_Store`
-- **Note for reviewers:** three hook scripts (`plugin/scripts/`) run in Cowork and Claude Code only.
-  They add a session greeting, name a pasted campaign link's type and slug, and ask before a
-  settings change is saved. They read only the hook input and send nothing anywhere.
+- **Note for reviewers:** the directory copy holds skills, one agent and the connector only;
+  nothing runs on the user's computer. A settings change still previews first and saves only with
+  `confirm: true` on the server.
 
 ---
 
